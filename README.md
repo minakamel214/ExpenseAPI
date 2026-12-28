@@ -46,14 +46,17 @@
    ```
    إعدادات `frontend/.env`: `VITE_API_BASE_URL=http://localhost:5006` و`VITE_USE_PROXY=true` لتمرير `/api` عبر Vite.
 
-## النشر ببلاش
-- **الفرونت:** GitHub Pages عبر `.github/workflows/deploy-pages.yml` عند كل push على `main`، مع `404.html` لدعم مسارات SPA.
-- **الـ API:** Railway Free عبر `WebApplication1/Dockerfile` (SQLite في `/tmp/expenses.db`، منفذ `8080`).
+## النشر الحي (ببلاش)
+- **الفرونت:** https://minakamel214.github.io/ExpenseAPI/
+- **الـ API:** https://mizan-api-production-85ff1bbf.up.railway.app
+- **حساب تجريبي:** `demo@mizan.app` / `Mizan1234!`
+- GitHub Pages عبر `.github/workflows/deploy-pages.yml` عند كل push على `main`، مع `404.html` لدعم مسارات SPA.
+- Railway Free عبر `WebApplication1/Dockerfile` (SQLite في `/tmp/expenses.db`، منفذ `8080`) من ريبو `minakamel214/ExpenseAPI` (Root Directory: `WebApplication1`، Dockerfile Path: `WebApplication1/Dockerfile`).
 - متغيرات GitHub Actions (`Settings → Secrets and variables → Actions → Variables`):
   - `VITE_API_BASE_URL` = رابط الـ API العام على Railway
   - `VITE_USE_PROXY` = `false`
 - متغيرات Railway Service (`Variables`):
-  - `Cors__AllowedOrigins` = `https://<username>.github.io`
+  - `Cors__AllowedOrigins` = `https://minakamel214.github.io`
   - `Jwt__Key` = مفتاح سري طويل (٣٢ حرفًا على الأقل)
   - `Jwt__Issuer` = `ExpenseAPI`، `Jwt__Audience` = `ExpenseAPIUsers`
 
