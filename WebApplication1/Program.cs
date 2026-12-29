@@ -120,11 +120,9 @@ var app = builder.Build();
 
 app.UseMiddleware<ErrorHandlingMiddleware>();
 
-if (app.Environment.IsDevelopment())
-{
-    app.MapOpenApi();
-    app.MapScalarApiReference();
-}
+// توثيق OpenAPI متاح في كل البيئات (محليًا وعلى الاستضافة) مع واجهة Scalar تفاعلية
+app.MapOpenApi().AllowAnonymous();
+app.MapScalarApiReference().AllowAnonymous();
 
 // على الاستضافة اللي تنهي TLS قبل التطبيق ما فيش منفذ HTTPS داخلي
 if (!string.IsNullOrEmpty(builder.Configuration["ASPNETCORE_HTTPS_PORT"]))
@@ -150,3 +148,6 @@ app.UseAuthorization();
 app.MapControllers();
 
 app.Run();
+
+// مطلوب لمشروع الاختبارات (WebApplicationFactory<Program>)
+public partial class Program;

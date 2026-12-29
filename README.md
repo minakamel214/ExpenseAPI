@@ -24,6 +24,23 @@
 | GET/PUT/DELETE | `/api/Expense/{id}` | عرض/تعديل/حذف مصروف يخصك |
 | GET | `/api/Reports/summary` | تقرير شامل: الإجمالي، المتوسط، المقارنة بالفترة السابقة، شهريًا، حسب التصنيف، ويوميًا |
 
+## توثيق الـ API (OpenAPI + Scalar)
+- واجهة تفاعلية لتجربة كل الـ endpoints (مع زر Authorize لإدخال JWT):
+  - محليًا: `http://localhost:5006/scalar`
+  - مباشر: https://mizan-api-production-85ff1bbf.up.railway.app/scalar
+- ملف OpenAPI JSON: `/openapi/v1.json` (متاح محليًا وعلى الاستضافة، بدون تسجيل دخول).
+
+## الاختبارات (xUnit)
+مشروع `WebApplication1.Tests` فيه اختبارات تكامل حقيقية عبر `WebApplicationFactory` وقاعدة SQLite مؤقتة:
+```bash
+dotnet test WebApplication1.Tests/WebApplication1.Tests.csproj
+```
+بتغطي:
+- رفض الطلبات بدون JWT على `/api/Auth/me` و`/api/Categories` و`/api/Expense` و`/api/Reports/summary` (401).
+- إن توثيق OpenAPI متاح بدون تسجيل دخول.
+- دورة Register → Login → `/api/Auth/me` وإرجاع نفس المستخدم.
+- عزل بيانات المستخدمين: مستخدم تاني ما يقدرش يقرأ/يعدّل/يحذف تصنيفات أو مصروفات غيره، وما يقدرش ينشئ مصروف على تصنيف مش بتاعه، والتقارير بتعرض بيانات صاحب الحساب فقط.
+
 ## التشغيل محليًا
 1. الباك-إند (SQL Server افتراضيًا):
    ```bash
